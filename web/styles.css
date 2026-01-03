@@ -1,0 +1,197 @@
+:root{
+  --bg:#f6f7fb;
+  --card:#fff;
+  --text:#101828;
+  --muted:#667085;
+  --border:#e4e7ec;
+  --primary:#2563eb;
+  --danger:#dc2626;
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+  background:var(--bg);
+  color:var(--text);
+}
+
+.topbar{
+  position:sticky; top:0; z-index:50;
+  background:var(--card);
+  border-bottom:1px solid var(--border);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:12px 18px;
+}
+
+.brand{font-weight:800; letter-spacing:0.2px}
+.container{max-width:1200px; margin:18px auto; padding:0 14px}
+
+.card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:18px;
+  padding:18px;
+  box-shadow: 0 6px 18px rgba(16,24,40,0.04);
+}
+
+.grid{
+  display:grid;
+  grid-template-columns: 0.85fr 1.55fr; /* Inbox kleiner, Mail größer */
+  gap:14px;
+  align-items:start;
+}
+
+/* Mobile: Inbox oben, Mail darunter */
+@media (max-width: 980px){
+  .grid{grid-template-columns:1fr}
+  .inbox-card{order:1}
+  .mail-card{order:2}
+}
+
+.row{display:flex; gap:10px; align-items:end}
+.field{display:flex; flex-direction:column; gap:6px}
+label{font-size:12px; color:var(--muted)}
+input, select{
+  width:100%;
+  padding:10px 12px;
+  border:1px solid var(--border);
+  border-radius:12px;
+  outline:none;
+  background:#fff;
+}
+input:focus, select:focus{border-color:#bcd3ff}
+
+.btn{
+  border:1px solid var(--border);
+  background:#fff;
+  padding:10px 12px;
+  border-radius:12px;
+  cursor:pointer;
+  font-weight:600;
+  white-space:nowrap;
+}
+.btn.primary{
+  background:var(--primary);
+  border-color:var(--primary);
+  color:#fff;
+}
+.btn.ghost{background:#fff}
+.btn.danger{
+  background:var(--danger);
+  border-color:var(--danger);
+  color:#fff;
+}
+.top-actions{display:flex; gap:10px; align-items:center}
+
+.muted{color:var(--muted)}
+.tiny{font-size:12px}
+
+.section-head{
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:10px;
+  margin-bottom:10px;
+}
+.pill{
+  font-size:12px;
+  padding:6px 10px;
+  border:1px solid var(--border);
+  border-radius:999px;
+  color:var(--muted);
+  background:#fff;
+}
+
+.filters{display:flex; gap:10px; align-items:center}
+.filters input{flex:1}
+
+/* Inbox list scrollable so Mail can stay big */
+.inbox-list{
+  max-height: calc(100vh - 220px);
+  overflow:auto;
+  padding-right:4px;
+}
+@media (max-width: 980px){
+  .inbox-list{
+    max-height: 320px; /* mobile: inbox kompakt */
+  }
+}
+
+.list{display:flex; flex-direction:column; gap:8px; margin-top:10px}
+.item{
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:10px 12px;
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  cursor:pointer;
+  background:#fff;
+}
+.item:hover{border-color:#cdd5df}
+.item .left{min-width:0}
+.item .subject{font-weight:800; font-size:14px}
+.item .meta{
+  font-size:12px; color:var(--muted);
+  margin-top:4px;
+  display:-webkit-box;
+  -webkit-line-clamp:2;
+  -webkit-box-orient:vertical;
+  overflow:hidden;
+}
+.badge{
+  font-size:12px;
+  padding:6px 10px;
+  border-radius:999px;
+  font-weight:800;
+}
+.badge.new{background:#f2f4f7; color:#344054; border:1px solid var(--border)}
+.badge.ok{background:#ecfdf3; color:#027a48; border:1px solid #abefc6}
+.badge.bad{background:#fef3f2; color:#b42318; border:1px solid #fecdca}
+
+hr{border:none; border-top:1px solid var(--border); margin:14px 0}
+
+.mail-card{
+  min-height: calc(100vh - 110px);
+}
+
+.mail-body{line-height:1.55; font-size:16px}
+.mail-body a{word-break:break-all}
+
+.mail-head .fromline{display:flex; flex-direction:column; gap:2px}
+.fromname{font-weight:900; font-size:16px}
+.fromemail{color:var(--muted); font-size:13px}
+.subject{font-weight:900; font-size:22px; line-height:1.25}
+
+.empty{padding:22px; border:1px dashed var(--border); border-radius:14px; text-align:center}
+
+.feedback{
+  margin-top:12px;
+  padding:12px;
+  border-radius:14px;
+  border:1px solid var(--border);
+}
+.feedback.ok{background:#ecfdf3; border-color:#abefc6}
+.feedback.bad{background:#fef3f2; border-color:#fecdca}
+
+/* Bewertung: auf Mobile sticky, damit man nicht ewig scrollen muss */
+.answer-bar{
+  display:flex;
+  gap:10px;
+  align-items:end;
+}
+@media (max-width: 980px){
+  .answer-bar{
+    position: sticky;
+    bottom: 10px;
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(6px);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 10px;
+    z-index: 10;
+  }
+}

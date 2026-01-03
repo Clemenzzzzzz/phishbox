@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>PhishBox – Training</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">PhishBox</div>
+    <div class="top-actions">
+      <a class="btn ghost" href="admin.html">Admin</a>
+      <button class="btn ghost" id="logoutBtn" title="User wechseln">User wechseln</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card" id="loginCard">
+      <h1>Simuliertes E-Mail Postfach</h1>
+      <p class="muted">Wähle einen Username. Antworten werden in PostgreSQL gespeichert.</p>
+      <div class="row">
+        <div class="field" style="flex:1;">
+          <label>Username</label>
+          <input id="usernameInput" placeholder="z.B. clemens" />
+        </div>
+        <button class="btn primary" id="loginBtn">Start</button>
+      </div>
+      <p class="tiny muted">Hinweis: API muss laufen (sonst keine Speicherung).</p>
+      <div class="tiny muted" id="apiStatus"></div>
+    </section>
+
+    <section class="grid" id="appGrid" hidden>
+      <section class="card inbox-card">
+        <div class="section-head">
+          <div>
+            <h2>Posteingang</h2>
+            <div class="muted tiny">User: <b id="userLabel"></b></div>
+          </div>
+          <div class="pill" id="progressPill">0/0 beantwortet</div>
+        </div>
+
+        <div class="filters">
+          <input id="searchInput" placeholder="Suchen (Subject/Absender)..." />
+          <select id="filterSelect">
+            <option value="all">Alle</option>
+            <option value="unanswered">Nur unbeantwortete</option>
+            <option value="answered">Nur beantwortete</option>
+          </select>
+        </div>
+
+        <div class="list inbox-list" id="inboxList"></div>
+      </section>
+
+      <section class="card mail-card" id="mailCard">
+        <div class="empty" id="emptyState">
+          <h3>Wähle eine Mail</h3>
+          <p class="muted">Dann klassifiziere sie als <b>Echt</b> oder <b>Phishing</b>.</p>
+        </div>
+
+        <div id="mailView" hidden>
+          <div class="mail-head">
+            <div class="meta">
+              <div class="tiny muted">Von</div>
+              <div class="fromline">
+                <div class="fromname" id="mailSenderName"></div>
+                <div class="fromemail" id="mailSenderEmail"></div>
+              </div>
+
+              <div class="tiny muted" style="margin-top:10px;">Betreff</div>
+              <div class="subject" id="mailSubject"></div>
+            </div>
+          </div>
+
+          <hr />
+
+          <article class="mail-body" id="mailBody"></article>
+
+          <hr />
+
+          <div class="section-head">
+            <h3>Bewertung</h3>
+            <div class="muted tiny">Wird in PostgreSQL gespeichert.</div>
+          </div>
+
+          <div class="answer-bar">
+            <div class="field" style="flex:1;">
+              <label>Klassifikation</label>
+              <select id="classificationSelect">
+                <option value="real">Echt</option>
+                <option value="phish">Phishing</option>
+              </select>
+            </div>
+
+            <button class="btn primary" id="saveBtn">Antwort speichern</button>
+          </div>
+
+          <div id="feedback" class="feedback" hidden></div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>PhishBox – Admin</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">PhishBox <span class="muted">Admin</span></div>
+    <div class="top-actions">
+      <a class="btn ghost" href="index.html">Zur User-Ansicht</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h1>Admin Dashboard</h1>
+      <p class="muted">Diese Auswertung kommt direkt aus PostgreSQL (über das API).</p>
+      <div class="tiny muted" id="apiStatus"></div>
+
+      <hr />
+
+      <div class="row" style="gap:10px; flex-wrap:wrap;">
+        <div class="pill">Teilnehmer: <b id="statUsers">0</b></div>
+        <div class="pill">Antworten gesamt: <b id="statAnswers">0</b></div>
+        <div class="pill">Accuracy gesamt: <b id="statAcc">0%</b></div>
+      </div>
+
+      <hr />
+
+      <h2>Confusion Matrix (gesamt)</h2>
+      <div class="row" style="gap:10px; flex-wrap:wrap;">
+        <div class="pill">TP: <b id="tp">0</b></div>
+        <div class="pill">FN: <b id="fn">0</b></div>
+        <div class="pill">TN: <b id="tn">0</b></div>
+        <div class="pill">FP: <b id="fp">0</b></div>
+      </div>
+
+      <hr />
+
+      <h2>User Performance</h2>
+      <div style="overflow:auto;">
+        <table class="table" id="usersTable">
+          <thead>
+            <tr>
+              <th>User</th>
+              <th>Beantwortet</th>
+              <th>Korrekt</th>
+              <th>Accuracy</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+
+      <hr />
+
+      <h2>Schwierigste Mails (niedrigste Accuracy)</h2>
+      <div style="overflow:auto;">
+        <table class="table" id="mailsTable">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Betreff</th>
+              <th>Truth</th>
+              <th>Antworten</th>
+              <th>Accuracy</th>
+              <th>Taktiken</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
